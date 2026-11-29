@@ -336,7 +336,13 @@ class LombardicParagraphTreeprocessor(Treeprocessor):
         for i, char in enumerate(text):
             if char.isalpha():
                 replacement = self.lomb.get(char.lower(), char)
-                return text[:i] + replacement + text[i + 1 :], True
+                return (
+                    text[:i]
+                    + replacement
+                    + LOMB_SPACE_SENTINEL
+                    + text[i + 1 :],
+                    True,
+                )
 
         return text, False
 
