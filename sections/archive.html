@@ -3,13 +3,69 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="refresh" content="0; url=../index.html#archivo" />
   <title>Archivo — La Caverna</title>
+  <meta name="description" content="Archivo completo de artículos y proyectos de La Caverna de Sánchez." />
+  <link href="https://cdn.jsdelivr.net/npm/monaspace-font@0.0.2/argon.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css" />
 </head>
-<body>
-  <p>El archivo ahora está en <a href="../index.html#archivo">la página principal</a>.</p>
-  <script>
-    location.replace(`../index.html${location.hash || "#archivo"}`);
-  </script>
+<body class="library-page section-archive" data-page="archive-table">
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand bracket-link" href="../index.html" aria-label="Inicio"><img src="../assets/logo.png" alt="La Caverna" class="brand-logo" /></a>
+      <input id="nav-toggle" class="nav-toggle" type="checkbox" aria-label="Abrir menú" />
+      <label class="nav-button bracket-link" for="nav-toggle">menu</label>
+      <div class="nav-links">
+        <a class="bracket-link" href="archive.html">Archivo</a>
+        <a class="bracket-link" href="about.html">About</a>
+        <a class="bracket-link" href="linktree.html">*</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page archive-layout archive-table-page" id="archivo">
+    <aside class="sidebar" aria-label="Categorías">
+      <div class="sidebar-inner">
+        <h1>Categorías</h1>
+        <div id="quick-filters" class="quick-filters" aria-label="Colecciones">
+          <a class="tree-link bracket-link feature-filter" href="#nuevos" data-filter="new" data-post-ids="83,82,81,80,79,78,77,76">
+            <span class="tree-symbol" aria-hidden="true">↻</span> Nuevos <span>(8)</span>
+          </a>
+          <a class="tree-link bracket-link feature-filter" href="#favoritos" data-filter="favorites" data-post-ids="61,37,52,59,50,49,32,51">
+            <span class="tree-symbol" aria-hidden="true">★</span> Favoritos <span>(8)</span>
+          </a>
+        </div>
+        <a class="bracket-link category-all" href="#archivo">⌂ todo <span id="count-all">(0)</span></a>
+        <div id="category-tree" class="category-tree tree-view" aria-label="Árbol de categorías"></div>
+      </div>
+    </aside>
+
+    <section class="archive-main">
+      <div class="section-head">
+        <h2 id="archive-title">Todo</h2>
+        <p id="archive-count" class="muted">Cargando…</p>
+        <input id="archive-search" class="archive-search" type="search" placeholder="Buscar título, categoría, año…" aria-label="Buscar en el archivo" />
+      </div>
+      <div class="archive-table-scroll panel">
+        <table class="archive-table">
+          <caption class="sr-only">Artículos y proyectos del archivo</caption>
+          <thead>
+            <tr>
+              <th scope="col">Título</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Categorías</th>
+              <th scope="col">Descripción</th>
+            </tr>
+          </thead>
+          <tbody id="archive-table-body">
+            <tr><td colspan="4" class="archive-table-status">Cargando archivo…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <noscript><p class="panel">Activa JavaScript para cargar el archivo completo.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="footer"><span>La Caverna de</span><span>Sánchez</span></footer>
+  <script src="../script.js"></script>
 </body>
 </html>

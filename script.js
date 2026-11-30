@@ -92,7 +92,7 @@ indexCategories(CATEGORY_TREE);
 const CATEGORY_SYMBOLS = {
   literatura: "¶", galería: "▧", podcast: "∿", vídeo: "▷", tecnología: "⌘",
   géneros: "◇", matemáticas: "∑", filosofía: "φ", cocina: "⌂", artículo: "§",
-  opinión: "!", divulgación: "?", análisis: "∴", narrativa: "≋", microrrelato: "·",
+  opinión: "!", divulgación: "?", análisis: "⋮", narrativa: "≋", microrrelato: "·",
   teatro: "⌜", sketch: "⌞", traducción: "↔", poesía: "※", substack: "≡",
   experimental: "⌬", photoedit: "◫", zine: "▤", cómic: "▥", rpg: "⌗",
   "falso documental": "⊙", ia: "λ", memoria: "⌇", distopía: "⊘", comedia: "⌣",
@@ -301,6 +301,9 @@ function currentFeaturedFilter() {
 }
 
 function homeArchiveHref(hash = "") {
+  if (document.body.dataset.page === "archive-table") {
+    return `archive.html${hash ? `#${hash}` : "#archivo"}`;
+  }
   const base = IS_NESTED_PAGE ? "../index.html" : "";
   return `${base}${hash ? `#${hash}` : "#archivo"}`;
 }
@@ -1241,6 +1244,85 @@ async function initArchive() {
   }
 }
 
+function formatArchiveTableDate(value) {
+  const date = parseDate(value);
+  if (!date) return "—";
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  }).format(date).replace(/\.$/, "");
+}
+
+function renderArchiveTable(posts) {
+  const body = document.querySelector("#archive-table-body");
+  const count = document.querySelector("#archive-count");
+  const title = document.querySelector("#archive-title");
+  if (!body || !count) return;
+
+  const query = (document.querySelector("#archive-search")?.value || "")
+    .trim()
+    .toLocaleLowerCase("es");
+  const category = currentCategory();
+  const categoryFiltered = category
+    ? posts.filter(post => categoryMatches(post, category))
+    : posts;
+  let filtered = query
+    ? categoryFiltered.filter(post => [post.title, post.description, post.date, ...parseTags(post.tags)]
+      .join(" ")
+      .toLocaleLowerCase("es")
+      .includes(query))
+    : categoryFiltered;
+  const featuredFilter = currentFeaturedFilter();
+  if (featuredFilter) {
+    const filterLink = document.querySelector(`.feature-filter[data-filter="${featuredFilter}"]`);
+    const ids = (filterLink?.dataset.postIds || "").split(",").map(id => id.trim()).filter(Boolean);
+    const idSet = new Set(ids);
+    filtered = filtered.filter(post => idSet.has(String(post.id)));
+  }
+
+  if (title) title.textContent = CATEGORY_LABELS[category] || (featuredFilter === "new" ? "Nuevos" : featuredFilter === "favorites" ? "Favoritos" : "Todo");
+  count.textContent = `${filtered.length} archivo${filtered.length === 1 ? "" : "s"}`;
+  updateActiveCategory(category);
+
+  if (!filtered.length) {
+    body.innerHTML = `<tr><td colspan="4" class="archive-table-status">No hay registros que coincidan.</td></tr>`;
+    return;
+  }
+
+  body.innerHTML = filtered.map(post => {
+    const tags = parseTags(post.tags);
+    const href = String(post.link || "").trim();
+    const external = /^https?:\/\//i.test(href);
+    const linkAttributes = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return `
+      <tr data-id="${escapeHtml(post.id)}">
+        <th scope="row" data-label="Título"><a class="archive-table-title" href="${escapeHtml(href || "#")}"${linkAttributes}>${escapeHtml(post.title || "Sin título")}</a></th>
+        <td class="archive-table-date" data-label="Fecha">${escapeHtml(formatArchiveTableDate(post.date))}</td>
+        <td class="archive-table-tags" data-label="Categorías">${tags.length ? tags.map(tag => `<a class="bracket-link" href="${escapeHtml(homeArchiveHref(slugify(tag)))}">${escapeHtml(tag)}</a>`).join(" ") : "—"}</td>
+        <td class="archive-table-description" data-label="Descripción">${escapeHtml(post.description || "—")}</td>
+      </tr>`;
+  }).join("");
+}
+
+async function initArchiveTable() {
+  const body = document.querySelector("#archive-table-body");
+  if (!body) return;
+
+  try {
+    const response = await fetch(CSV_PATH);
+    if (!response.ok) throw new Error(`No se pudo cargar ${CSV_PATH}`);
+    const posts = sortedPosts(parseCSV(await response.text()));
+    renderCategoryTree(posts);
+    renderArchiveTable(posts);
+    document.querySelector("#archive-search")?.addEventListener("input", () => renderArchiveTable(posts));
+    window.addEventListener("hashchange", () => renderArchiveTable(posts));
+  } catch (error) {
+    body.innerHTML = `<tr><td colspan="4" class="archive-table-status">Error cargando el archivo. Comprueba que existe <code>${escapeHtml(CSV_PATH)}</code>.</td></tr>`;
+    console.error(error);
+  }
+}
+
 initTheme();
 insertHomeObjects();
 renderSectionArtwork();
@@ -1254,4 +1336,8 @@ if (document.body.classList.contains("section-codigo")) {
 
 if (document.body.dataset.page === "archive") {
   initArchive();
+}
+
+if (document.body.dataset.page === "archive-table") {
+  initArchiveTable();
 }
