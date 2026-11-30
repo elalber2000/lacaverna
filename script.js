@@ -136,7 +136,7 @@ function bookDimensions(title, preferredHeight, fontSize = 14.4, reserveSymbolSq
   if (bookMeasureContext === undefined) bookMeasureContext = document.createElement("canvas").getContext("2d");
   const context = bookMeasureContext;
   if (!context) return { width: 53, height: preferredHeight, symbolZone: reserveSymbolSquare ? 53 : 0 };
-  context.font = `${fontSize}px "EB Garamond", Georgia, serif`;
+  context.font = `${fontSize}px Spectral, Garamond, Georgia, serif`;
   const words = String(title).split(/\s+/);
   const longestWord = Math.max(...words.map(word => context.measureText(word).width), 0);
   const titleWidth = context.measureText(title).width;
