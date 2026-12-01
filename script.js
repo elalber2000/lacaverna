@@ -2,12 +2,16 @@ const IS_NESTED_PAGE = /\/(sections|documents)\//.test(location.pathname);
 const ROOT_PATH = IS_NESTED_PAGE ? "../" : "";
 const CSV_PATH = `${ROOT_PATH}data/posts.csv`;
 const BOOKS_DIRECTORY = `${ROOT_PATH}assets/books/`;
+const TEXT_SIZES = {
+  bookMeasure: 14.4,
+  fallbackSvg: 34,
+};
 const BOOK_COLORS = ["#59423d", "#384b50", "#5c5036", "#42465d", "#594454", "#603f36", "#385149", "#66513b"];
 const FALLBACK_ART = {
   background: "#171717",
-  accent: "#0D9488",
+  accent: "#b9a574",
   foreground: "#FFFFFF",
-  textSize: 34,
+  textSize: TEXT_SIZES.fallbackSvg,
 };
 
 const CATEGORY_TREE = [
@@ -135,7 +139,7 @@ function bookColor(title) {
 let bookMeasureContext;
 const bookDimensionCache = new Map();
 
-function bookDimensions(title, preferredHeight, fontSize = 14.4, reserveSymbolSquare = true) {
+function bookDimensions(title, preferredHeight, fontSize = TEXT_SIZES.bookMeasure, reserveSymbolSquare = true) {
   const cacheKey = `${title}\u0000${preferredHeight}\u0000${fontSize}\u0000${reserveSymbolSquare}`;
   if (bookDimensionCache.has(cacheKey)) return bookDimensionCache.get(cacheKey);
   if (bookMeasureContext === undefined) bookMeasureContext = document.createElement("canvas").getContext("2d");
