@@ -12,7 +12,8 @@
 :root {
   --black: #171717;
   --white: #ffffff;
-  --highlight: #b9a574;
+  --white-glow: color-mix(in srgb, var(--white) 30%, transparent);
+  --highlight: #919ff9;
   --grey: #777777;
 
   --bg: var(--black);
@@ -181,8 +182,8 @@ ul li::before {
 .bracket-link:hover,
 .bracket-link:focus-visible,
 .bracket-link:active {
-  color: var(--fg);
-  background: transparent;
+  color: var(--black);
+  background: var(--highlight);
   outline: none;
 }
 
@@ -621,7 +622,7 @@ ul li::before {
   font: var(--text-xs) var(--mono);
 }
 
-.collection-link:hover .collection-title { color: var(--hi); }
+.collection-link:hover .collection-title { color: var(--black); }
 
 .collection-rating {
   color: var(--hi);
@@ -686,7 +687,7 @@ ul li::before {
 .code-project-button::after { content: "]"; }
 
 .code-project-button:hover,
-.code-project-button:focus-visible { color: var(--fg); }
+.code-project-button:focus-visible { color: var(--black); }
 
 .code-project-description {
   display: block;
@@ -767,7 +768,7 @@ ul li::before {
 }
 
 .article-line:hover {
-  color: var(--hi);
+  color: var(--black);
 }
 
 /* Archive layout */
@@ -925,7 +926,8 @@ ul li::before {
 }
 
 .hover-hi:hover {
-  color: var(--hi);
+  color: var(--black);
+  background: var(--highlight);
 }
 
 .fleuron {
@@ -1742,7 +1744,7 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
 }
 
 .home-page .intro a:hover {
-  color: var(--highlight);
+  color: var(--black);
 }
 
 .featured-shelves {
@@ -1919,8 +1921,8 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
 .home-page .bracket-link:focus-visible,
 .library-page .bracket-link:hover,
 .library-page .bracket-link:focus-visible {
-  color: var(--highlight);
-  background: transparent;
+  color: var(--black);
+  background: var(--highlight);
 }
 
 .home-page .site-header .nav,
@@ -2074,7 +2076,22 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
 
 .library-page .tree-link:hover,
 .library-page .tree-link.active {
-  color: var(--white);
+  color: var(--black);
+  background: var(--highlight);
+}
+
+.library-page .tree-link:hover > .tree-prefix,
+.library-page .tree-link:hover > .tree-toggle,
+.library-page .tree-link:hover > .tree-symbol,
+.library-page .tree-link:hover > .tree-label,
+.library-page .tree-link:hover > .tree-count,
+.library-page .tree-link.active > .tree-prefix,
+.library-page .tree-link.active > .tree-toggle,
+.library-page .tree-link.active > .tree-symbol,
+.library-page .tree-link.active > .tree-label,
+.library-page .tree-link.active > .tree-count {
+  color: var(--black);
+  background: transparent;
 }
 
 .library-page .category-all.active {
@@ -2116,7 +2133,7 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
 
 .quick-filters .feature-filter:hover,
 .quick-filters .feature-filter.active {
-  color: var(--white);
+  color: var(--black);
 }
 
 .library-page .archive-main {
@@ -2258,7 +2275,7 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
   z-index: 45;
   transform: translateY(-10px);
   border-color: var(--highlight);
-  box-shadow: 0 0 0 1px var(--highlight), 0 0 12px 3px var(--highlight), 0 0 34px 9px var(--highlight), inset 0 0 12px var(--highlight);
+  box-shadow: 0 0 0 1px var(--highlight), 0 0 12px 3px var(--white-glow), 0 0 34px 9px var(--white-glow), inset 0 0 12px var(--white-glow);
 }
 
 .archive-book-link {
@@ -2341,7 +2358,7 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
   padding: .4rem .6rem;
   border: 1px solid var(--highlight);
   background: var(--black);
-  box-shadow: 0 0 16px var(--highlight), 0 8px 18px var(--black);
+  box-shadow: none;
   color: var(--highlight);
   font: var(--text-xs)/1.25 var(--mono);
   opacity: 0;
@@ -2546,19 +2563,22 @@ body > .hover-label {
   bottom: 18px;
   left: 50%;
   z-index: 10;
-  padding: 5px 7px;
-  border: 1px solid var(--black);
+  width: max-content;
+  max-width: min(260px, calc(100vw - 1.5rem));
+  padding: .4rem .6rem;
+  border: 1px solid var(--highlight);
   background: var(--black);
-  color: var(--white);
+  box-shadow: none;
+  color: var(--highlight);
   content: attr(data-category);
-  font: var(--text-xs) var(--mono);
-  letter-spacing: .08em;
+  font: var(--text-xs)/1.25 var(--mono);
+  letter-spacing: normal;
   opacity: 0;
   pointer-events: none;
-  text-transform: lowercase;
+  text-align: center;
   transform: translate(-50%, 4px);
-  transition: .15s;
-  white-space: nowrap;
+  transition: opacity .14s ease, transform .14s ease;
+  white-space: normal;
 }
 
 .book-symbols.wide-symbols {
@@ -2687,7 +2707,7 @@ body > .hover-label {
 
 .shelf-object:has(.object-art img:hover) .object-art,
 .shelf-object:focus-visible .object-art {
-  filter: drop-shadow(0 0 7px var(--highlight)) drop-shadow(0 5px 5px var(--black));
+  filter: drop-shadow(0 5px 5px var(--black));
 }
 
 .archive-books .shelf-object,
@@ -2803,7 +2823,7 @@ body > .hover-label {
   width: 66px;
   height: 66px;
   place-items: center;
-  border: 1px solid var(--black);
+  border: 1px solid var(--white);
   background: var(--black);
   box-shadow: 0 8px 30px var(--black);
   transform: rotate(45deg);
@@ -2895,7 +2915,7 @@ body > .hover-label {
 .library-page .influence-item:hover .influence-title,
 .library-page .influence-item:hover .influence-by,
 .library-page .influence-item:hover .influence-rating {
-  color: var(--white);
+  color: var(--black);
 }
 
 @media (max-width: 860px) {
@@ -3140,7 +3160,8 @@ body > .hover-label {
 }
 
 .archive-table-title:hover {
-  color: var(--hi);
+  color: var(--black);
+  background: var(--highlight);
 }
 
 .archive-table-tags {
@@ -3489,7 +3510,8 @@ body > .hover-label {
 .section-books .collection-link:focus-visible,
 .section-music .collection-link:focus-visible,
 .section-codigo .collection-link:focus-visible {
-  color: var(--fg);
+  color: var(--black);
+  background: var(--highlight);
   outline: none;
 }
 
@@ -3501,7 +3523,7 @@ body > .hover-label {
 .section-books .collection-link:focus-visible .collection-title,
 .section-music .collection-link:focus-visible .collection-title,
 .section-codigo .collection-link:focus-visible .collection-title {
-  color: var(--fg);
+  color: var(--black);
 }
 
 .section-movies .collection-title,
@@ -3549,7 +3571,8 @@ body > .hover-label {
 
 .section-codigo .code-project-button:hover,
 .section-codigo .code-project-button:focus-visible {
-  color: var(--fg);
+  color: var(--black);
+  background: var(--highlight);
   outline: none;
 }
 
@@ -3857,4 +3880,9 @@ body > .hover-label {
     width: min(var(--quote-width), calc(100% - 1rem));
     min-height: 0;
   }
+}
+
+.book-detail-read {
+  margin-inline: auto;
+  text-align: center;
 }

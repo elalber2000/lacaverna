@@ -862,7 +862,7 @@ function insertHomeObjects() {
     [...shelf.querySelectorAll(":scope > .article-item")].forEach(item => {
       postCount++;
       item.style.setProperty("--book-color", bookColor(item.innerText.trim()));
-      const dimensions = bookDimensions(item.innerText.trim(), item.getBoundingClientRect().height, 14.4, false);
+      const dimensions = bookDimensions(item.innerText.trim(), item.getBoundingClientRect().height, TEXT_SIZES.bookMeasure, false);
       item.style.setProperty("--book-width", `${dimensions.width}px`);
       item.style.setProperty("--book-height", `${dimensions.height}px`);
       if (postCount % 4 === 0 && objectIndex < 4) {
