@@ -2,6 +2,13 @@ const IS_NESTED_PAGE = /\/(sections|documents)\//.test(location.pathname);
 const ROOT_PATH = IS_NESTED_PAGE ? "../" : "";
 const CSV_PATH = `${ROOT_PATH}data/posts.csv`;
 const BOOKS_DIRECTORY = `${ROOT_PATH}assets/books/`;
+const BOOK_COLORS = ["#59423d", "#384b50", "#5c5036", "#42465d", "#594454", "#603f36", "#385149", "#66513b"];
+const FALLBACK_ART = {
+  background: "#171717",
+  accent: "#0D9488",
+  foreground: "#FFFFFF",
+  textSize: 34,
+};
 
 const CATEGORY_TREE = [
   {
@@ -98,8 +105,6 @@ const CATEGORY_SYMBOLS = {
   "falso documental": "⊙", ia: "λ", memoria: "⌇", distopía: "⊘", comedia: "⌣",
   fantasía: "⋄", "ciencia ficción": "⋈", "realismo mágico": "∞"
 };
-
-const BOOK_COLORS = ["#59423d", "#384b50", "#5c5036", "#42465d", "#594454", "#603f36", "#385149", "#66513b"];
 
 let BOOK_IMAGES = [];
 
@@ -279,9 +284,9 @@ function escapeHtml(value) {
 function imageFallback(title) {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-      <rect width="800" height="600" fill="#171717"/>
-      <path d="M80 420 L270 170 L430 360 L520 260 L720 420" fill="none" stroke="#0D9488" stroke-width="6"/>
-      <text x="80" y="510" fill="#FFFFFF" font-family="monospace" font-size="34">${escapeHtml(title)}</text>
+      <rect width="800" height="600" fill="${FALLBACK_ART.background}"/>
+      <path d="M80 420 L270 170 L430 360 L520 260 L720 420" fill="none" stroke="${FALLBACK_ART.accent}" stroke-width="6"/>
+      <text x="80" y="510" fill="${FALLBACK_ART.foreground}" font-family="monospace" font-size="${FALLBACK_ART.textSize}">${escapeHtml(title)}</text>
     </svg>
   `;
 
