@@ -1280,7 +1280,7 @@ ul li::before {
   .nav-links {
     display: none;
     position: absolute;
-    top: 4.25rem;
+    top: 100%;
     left: var(--pad);
     right: var(--pad);
     grid-template-columns: 1fr;
@@ -1586,7 +1586,7 @@ html[data-theme="light"] {
 
 .home-page .hero {
   max-width: 900px;
-  padding-block: clamp(3.5rem, 9vw, 7rem) 1rem;
+  padding-block: clamp(2rem, 5vw, 4rem) 1rem;
 }
 
 .home-kicker {
@@ -1807,7 +1807,7 @@ html[data-theme="light"] {
 
 .home-page .site-header .nav,
 .library-page .site-header .nav {
-  min-height: 76px;
+  min-height: 0;
 }
 
 .library-page .site-header {
