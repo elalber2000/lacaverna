@@ -480,6 +480,10 @@ def fill_template(
         .replace("{{img_description}}", escape(post["img_meta"], quote=True))
         .replace("{{text}}", html_body)
         .replace(
+            "        </figcaption>\n      </figure>",
+            "        </figcaption>\n        <div class=\"fleuron\" aria-hidden=\"true\">- · ─ * ─ · -</div>\n      </figure>",
+        )
+        .replace(
             "<title>Artículo de ejemplo — La Caverna</title>",
             f"<title>{escape(post['title'])} — La Caverna</title>",
         )

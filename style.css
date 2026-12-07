@@ -29,7 +29,7 @@
   /* Shared design tokens. Page skins only override these values. */
   --font-body: var(--mono);
   --font-display: var(--mono);
-  --surface: var(--white);
+  --surface: var(--black);
   --surface-strong: var(--black);
 }
 
@@ -1569,27 +1569,6 @@ html[data-theme="light"] {
   --white: #171717;
 }
 
-/* Article pages share the library shell, but still honor the theme switch. */
-html[data-theme="light"] body:has(.article-page) {
-  --surface: var(--black);
-  --surface-strong: var(--white);
-  background: var(--white);
-}
-
-html[data-theme="light"] body:has(.article-page) .site-header {
-  background: var(--white);
-}
-
-html[data-theme="light"] body:has(.article-page) .panel,
-html[data-theme="light"] body:has(.article-page) .linktree-card {
-  background: var(--black);
-}
-
-html[data-theme="light"] body:has(.article-page) .archive-image,
-html[data-theme="light"] body:has(.article-page) .article-figure img {
-  background: var(--white);
-}
-
 /* Home: dark personal library */
 .home-page {
   background: var(--black);
@@ -1793,7 +1772,7 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
 
 /* Shared library skin for every page */
 .library-page {
-  --surface: var(--white);
+  --surface: var(--black);
   --surface-strong: var(--black);
   min-height: 100vh;
   background: var(--black);
@@ -2952,7 +2931,6 @@ body > .hover-label {
 .article-figure {
   margin: 0 0 calc(var(--x) * 2.5);
   border-top: 1px solid var(--white);
-  border-bottom: 1px solid var(--white);
   padding: calc(var(--x) * 1.2) 0;
 }
 
@@ -2966,10 +2944,11 @@ body > .hover-label {
 
 .article-figure figcaption {
   max-width: 720px;
-  margin-top: calc(var(--x) * 0.8);
-  color: var(--white);
+  margin: calc(var(--x) * 0.8) auto 0;
+  color: var(--grey);
   font-size: var(--text-body);
   line-height: 1.55;
+  text-align: center;
 }
 
 .article-body {
