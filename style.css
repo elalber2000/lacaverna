@@ -1,10 +1,7 @@
-@import url('https://cdn.jsdelivr.net/npm/monaspace-font@0.0.2/argon.css');
-@import url('https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700;800&display=swap');
-
 @font-face {
-  font-family: "Michelangelus";
-  src: url("/fonts/Michelangelus-Regular.ttf") format("truetype");
-  font-weight: 400;
+  font-family: "Spectral Mono Local";
+  src: url("/fonts/spectral-mono.ttf") format("truetype");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -13,7 +10,7 @@
   --black: #171717;
   --white: #ffffff;
   --white-glow: color-mix(in srgb, var(--white) 30%, transparent);
-  --highlight: #919ff9;
+  --highlight: #339f95 /*#C99434  #576eff*/;
   --grey: #777777;
 
   --bg: var(--black);
@@ -22,7 +19,7 @@
 
   /* Shared design tokens. Page skins only override these values. */
   --font-body: var(--mono);
-  --font-display: "Spectral", Garamond, Georgia, serif;
+  --font-display: var(--mono)
   --surface: var(--white);
   --surface-strong: var(--black);
   --line: var(--fg-14);
@@ -69,7 +66,7 @@
   --text-large-control: calc(var(--x) * 2.15);
   --text-pixel: 0.94rem;
   --text-symbol: 1.75rem;
-  --mono: "Monaspace Argon Frozen", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --mono: "Spectral Mono Local", monospace;
 }
 
 /* Base */
@@ -299,7 +296,6 @@ ul li::before {
 }
 
 .pixelart {
-  letter-spacing: -0.12em;
 }
 
 .ascii-title span {
@@ -362,7 +358,6 @@ ul li::before {
 .showcase-page .section-head.clean-head h1 {
   color: var(--white);
   font: var(--text-section)/1.1 var(--mono);
-  letter-spacing: .03em;
 }
 
 .section-travel .page { width: min(100% - 2rem, 1120px); }
@@ -394,7 +389,6 @@ ul li::before {
   border-bottom: 1px solid var(--highlight);
   color: var(--grey);
   font: var(--text-xs) var(--mono);
-  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
@@ -425,7 +419,6 @@ ul li::before {
 .showcase-page .influence-rating {
   color: var(--highlight);
   font: var(--text-xs) var(--mono);
-  letter-spacing: .12em;
 }
 
 .section-quotes .quote-line {
@@ -500,14 +493,12 @@ ul li::before {
   margin: 0 0 .8rem;
   color: var(--hi);
   font: var(--text-xs) var(--mono);
-  letter-spacing: .16em;
 }
 
 .collection-heading h1 {
   margin: 0;
   color: var(--fg);
   font: var(--text-display)/1.05 var(--mono);
-  letter-spacing: -.06em;
 }
 
 .collection-deck {
@@ -546,7 +537,6 @@ ul li::before {
   border-bottom: 1px solid var(--fg-14);
   color: var(--fg-48);
   font: var(--text-xs) var(--mono);
-  letter-spacing: .1em;
   text-transform: uppercase;
 }
 
@@ -627,7 +617,6 @@ ul li::before {
 .collection-rating {
   color: var(--hi);
   font: var(--text-xs) var(--mono);
-  letter-spacing: .08em;
   white-space: nowrap;
 }
 
@@ -1043,7 +1032,6 @@ ul li::before {
 .rating {
   color: var(--hi);
   white-space: nowrap;
-  letter-spacing: 0.08em;
 }
 
 .influence-item {
@@ -1068,7 +1056,6 @@ ul li::before {
 .influence-rating {
   flex-shrink: 0;
   color: var(--hi);
-  letter-spacing: 0.08em;
   white-space: nowrap;
 }
 
@@ -1134,7 +1121,6 @@ ul li::before {
   margin: 0 0 2.2rem;
   color: var(--highlight);
   font: var(--text-sm) var(--mono);
-  letter-spacing: .18em;
   text-transform: uppercase;
 }
 
@@ -1166,7 +1152,6 @@ ul li::before {
   margin: 0;
   color: var(--white);
   font: var(--text-hero-small)/1.1 var(--font-display);
-  letter-spacing: -.02em;
 }
 
 .about-copy {
@@ -1246,7 +1231,6 @@ ul li::before {
 .timeline-item time {
   padding-top: .05rem;
   font-size: var(--text-sm);
-  letter-spacing: .08em;
   color: var(--hi);
 }
 
@@ -1290,7 +1274,6 @@ ul li::before {
   margin: -1.25rem 0 1.8rem;
   color: var(--highlight);
   font: var(--text-xs) var(--mono);
-  letter-spacing: .1em;
 }
 
 .centered-links {
@@ -1436,7 +1419,6 @@ ul li::before {
   gap: 1rem;
   color: var(--highlight);
   font: var(--text-xs) var(--mono);
-  letter-spacing: .12em;
 }
 
 .music-deck {
@@ -1552,7 +1534,6 @@ ul li::before {
 }
 
 .music-now-playing { min-width: 0; }
-.music-kicker { color: var(--hi); font: var(--text-xs) var(--mono); letter-spacing: .16em; }
 .music-now-playing h2 { margin: .6rem 0 .75rem; color: var(--white); font: var(--text-music-title)/1.1 var(--font-display); overflow-wrap: anywhere; }
 .music-now-playing p { margin: 0; color: var(--fg-90); font: var(--text-sm) var(--mono); text-align: right; }
 
@@ -1696,7 +1677,6 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
   margin-bottom: 1.1rem;
   color: var(--highlight);
   font-size: var(--text-xs);
-  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
@@ -1705,7 +1685,6 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--text-display-xl);
-  letter-spacing: -0.045em;
   line-height: 0.86;
 }
 
@@ -1713,7 +1692,6 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
   margin-bottom: 0.15em;
   color: var(--grey);
   font-size: var(--text-library-title);
-  letter-spacing: -0.025em;
 }
 
 .home-page .ascii-title .home-title-name {
@@ -1727,7 +1705,6 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
   font-family: var(--mono);
   font-size: var(--text-hero);
   font-weight: 500;
-  letter-spacing: 0;
   line-height: 1.35;
 }
 
@@ -1770,7 +1747,6 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
 .home-page .library-shelf .panel-head h2 {
   color: var(--highlight);
   font: var(--text-body) var(--font-display);
-  letter-spacing: 0.02em;
 }
 
 .home-page .list-stack {
@@ -1978,7 +1954,6 @@ html[data-theme="light"] body:has(.article-page) .article-figure img {
 .library-page .about-hero h1,
 .library-page .section-head h1 {
   font-size: var(--text-display-wide);
-  letter-spacing: -.035em;
 }
 
 .library-page .about-hero h1 {
@@ -2413,7 +2388,6 @@ body > .hover-label {
   margin: 0 2rem .55rem 0;
   color: var(--hi);
   font: var(--text-xs) var(--mono);
-  letter-spacing: .13em;
 }
 
 .book-detail h2 {
@@ -2572,7 +2546,6 @@ body > .hover-label {
   color: var(--highlight);
   content: attr(data-category);
   font: var(--text-xs)/1.25 var(--mono);
-  letter-spacing: normal;
   opacity: 0;
   pointer-events: none;
   text-align: center;
@@ -2807,7 +2780,6 @@ body > .hover-label {
 .random-label {
   color: var(--grey);
   font: var(--text-micro) var(--mono);
-  letter-spacing: .18em;
   text-transform: uppercase;
   opacity: 0;
   transition: opacity .2s;
@@ -2882,7 +2854,6 @@ body > .hover-label {
 .oracle-tiny {
   color: var(--grey);
   font: var(--text-micro) var(--mono);
-  letter-spacing: .14em;
 }
 
 .oracle-picked {
@@ -3270,7 +3241,6 @@ body > .hover-label {
 .section-codigo .collection-heading h1 {
   color: var(--fg);
   font: var(--text-ascii)/1 var(--font-display);
-  letter-spacing: 0;
 }
 
 .library-page .panel,
@@ -3757,7 +3727,6 @@ body > .hover-label {
 .section-quotes .section-head.clean-head h1 {
   color: var(--fg);
   font: var(--text-ascii)/1 var(--font-display);
-  letter-spacing: 0;
 }
 
 .section-travel .travel-map-intro h2 {
