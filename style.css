@@ -29,6 +29,10 @@
   --category-cocina: #82b8b3;
   --highlight: var(--white);
   --grey: #777777;
+  --code-keyword: #ff7b72;
+  --code-function: #d2a8ff;
+  --code-string: #a5d6ff;
+  --code-comment: #8b949e;
 
   --x: clamp(0.92rem, 1.8vw, 1.05rem);
   --max: 1180px;
@@ -263,7 +267,7 @@ a[href*="#"]:where(
   [href$="#photoedit"], [href$="#zine"], [href$="#comic"], [href$="#rpg"], [href$="#falso-documental"],
   [href$="#tecnologia"], [href$="#matematicas"], [href$="#cocina"]
 ):focus-visible {
-  color: var(--white);
+  color: var(--black);
   background: var(--category-color);
 }
 
@@ -728,8 +732,11 @@ a[href*="#"]:where(
   align-items: center;
   gap: 1rem;
   min-height: 0;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   padding: .8rem 0;
 }
+
+.code-project-list .collection-entry:last-child { margin-bottom: 0; }
 
 .code-project-group { grid-column: 1 / -1; }
 
@@ -743,6 +750,7 @@ a[href*="#"]:where(
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
+  align-self: start;
   gap: .45rem;
 }
 
@@ -766,6 +774,35 @@ a[href*="#"]:where(
   color: var(--grey);
   font: var(--text-body) var(--font-display);
 }
+
+.code-pseudocode {
+  max-width: 100%;
+  margin: .85rem 0 0;
+  padding: .8rem;
+  overflow: hidden;
+  border: 1px solid var(--grey);
+  background: var(--black);
+  color: var(--white);
+  font: var(--text-small) var(--mono);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-pseudocode,
+.code-pseudocode code,
+.code-pseudocode span {
+  font: var(--text-small) var(--mono);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+/* Python-like Markdown token colors: keywords, functions, strings, comments. */
+.code-pseudocode .code-keyword { color: var(--code-keyword); }
+.code-pseudocode .code-function { color: var(--code-function); }
+.code-pseudocode .code-string { color: var(--code-string); }
+.code-pseudocode .code-comment { color: var(--code-comment); }
 
 .code-ascii { position: relative; width: 100%; height: 250px; overflow: hidden; margin: .85rem 0 0; padding: .85rem; border: 1px solid var(--white); background: var(--black); color: var(--white); font: var(--text-small) var(--mono); white-space: pre; box-sizing: border-box; }
 .code-ascii-minisnowflake { height: 290px; }
@@ -1204,7 +1241,6 @@ a[href*="#"]:where(
   margin: 0 0 2.2rem;
   color: var(--grey);
   font: var(--text-small) var(--mono);
-  text-transform: uppercase;
 }
 
 .about-section {
@@ -1323,7 +1359,7 @@ a[href*="#"]:where(
   background: var(--grey);
 }
 
-.timeline-item time {
+.section-about .timeline-item time {
   padding-top: .05rem;
   font-size: var(--text-small);
   color: var(--grey);
@@ -1362,12 +1398,12 @@ a[href*="#"]:where(
   height: 3.5rem;
   object-fit: contain;
   margin: 0 auto 1rem;
-  filter: grayscale(1) sepia(.55) saturate(.9) brightness(.9);
+  filter: none;
 }
 
 .linktree-subtitle {
   margin: -1.25rem 0 1.8rem;
-  color: var(--category-podcast);
+  color: var(--grey);
   font: var(--text-small) var(--mono);
 }
 
@@ -1377,6 +1413,7 @@ a[href*="#"]:where(
   grid-template-columns: 1fr;
   gap: .7rem;
   margin: 0 auto;
+  justify-items: center;
 }
 
 .centered-links a {
@@ -1768,7 +1805,7 @@ html[data-theme="light"] {
 }
 
 .home-page .intro a:hover {
-  color: var(--white);
+  color: var(--black);
   background: var(--category-color, var(--category-literatura));
 }
 
@@ -1919,7 +1956,7 @@ html[data-theme="light"] {
 
 .home-page .bracket-link,
 .library-page .bracket-link {
-  color: var(--category-tecnologia);
+  color: var(--category-color, var(--category-tecnologia));
 }
 
 .home-page .bracket-link::before,
@@ -1934,7 +1971,7 @@ html[data-theme="light"] {
 .library-page .bracket-link:hover,
 .library-page .bracket-link:focus-visible {
   color: var(--black);
-  background: var(--white);
+  background: var(--category-color, var(--white));
 }
 
 .home-page .site-header .nav,
@@ -1975,13 +2012,13 @@ html[data-theme="light"] {
 }
 
 .section-about .section-object {
-  border-bottom-color: var(--grey);
-  background: radial-gradient(ellipse at 50% 100%, var(--grey), transparent 56%);
+  border-bottom: 0;
+  background: transparent;
 }
 
 .section-about .section-object svg,
 .section-about .section-object img {
-  filter: drop-shadow(0 0 18px var(--grey));
+  filter: none;
 }
 
 .section-about .bracket-link,
@@ -1992,8 +2029,8 @@ html[data-theme="light"] {
 .section-about .bracket-link:hover,
 .section-about .bracket-link:focus-visible,
 .section-about .bracket-link:active {
-  color: var(--white);
-  background: var(--grey);
+  color: var(--black);
+  background: var(--white);
 }
 
 .section-about .identity-line .bracket-link {
@@ -2003,8 +2040,8 @@ html[data-theme="light"] {
 .section-about .identity-line .bracket-link:hover,
 .section-about .identity-line .bracket-link:focus-visible,
 .section-about .identity-line .bracket-link:active {
-  color: var(--white);
-  background: var(--category-color, var(--category-literatura));
+  color: var(--black);
+  background: var(--white);
 }
 
 .library-page .page {
@@ -2142,7 +2179,7 @@ html[data-theme="light"] {
 
 .library-page .tree-link:hover,
 .library-page .tree-link.active {
-  color: var(--white);
+  color: var(--black);
   background: var(--category-color, var(--category-literatura));
 }
 
@@ -2156,7 +2193,7 @@ html[data-theme="light"] {
 .library-page .tree-link.active > .tree-symbol,
 .library-page .tree-link.active > .tree-label,
 .library-page .tree-link.active > .tree-count {
-  color: var(--white);
+  color: var(--black);
   background: transparent;
 }
 
@@ -2638,7 +2675,7 @@ body > .hover-label {
 .book-symbol:hover,
 .book-symbol:focus-visible {
   z-index: 50;
-  color: var(--white);
+  color: var(--black);
   background: var(--category-color, var(--category-literatura));
   outline: none;
   transform: scale(1.25);
@@ -3266,7 +3303,7 @@ body > .hover-label {
 .library-page .book-detail-tag:focus-visible,
 .library-page .archive-table-tags a:hover,
 .library-page .archive-table-tags a:focus-visible {
-  color: var(--white);
+  color: var(--black);
   background: var(--category-color, var(--category-literatura));
 }
 

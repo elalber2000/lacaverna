@@ -2,6 +2,7 @@ import ast
 import base64
 import logging
 import re
+import unicodedata
 from html import escape, unescape
 from pathlib import Path
 
@@ -31,6 +32,30 @@ LOMB_SPACE_SENTINEL = "\ue000LOMB_SPACE\ue000"
 INDENT_SPACE_SENTINEL = "\ue000LC_INDENT_SPACE\ue000"
 INDENT_TAB_SENTINEL = "\ue000LC_INDENT_TAB\ue000"
 TAB_WIDTH = 4
+
+CATEGORY_COLOR_VARS = {
+    **dict.fromkeys(
+        (
+            "literatura", "articulo", "opinion", "divulgacion", "analisis",
+            "narrativa", "microrrelato", "teatro", "sketch", "traduccion",
+            "poesia", "substack", "experimental",
+        ),
+        "--category-literatura",
+    ),
+    **dict.fromkeys(
+        ("generos", "memoria", "distopia", "comedia", "fantasia", "ciencia-ficcion", "realismo-magico"),
+        "--category-generos",
+    ),
+    "filosofia": "--category-filosofia",
+    **dict.fromkeys(("galeria", "photoedit", "zine", "comic", "rpg"), "--category-galeria"),
+    **dict.fromkeys(("video", "falso-documental"), "--category-video"),
+    "podcast": "--category-podcast",
+    **dict.fromkeys(("tecnologia", "ia"), "--category-tecnologia"),
+    "matematicas": "--category-matematicas",
+    "cocina": "--category-cocina",
+}
+
+CATEGORY_COLOR_ORDER = tuple(dict.fromkeys(CATEGORY_COLOR_VARS.values()))
 
 HEADING_RE = re.compile(
     r"<(?P<open>h(?P<level>[1-6])\b[^>]*)>(?P<inner>.*?)</h(?P=level)>",
@@ -62,16 +87,36 @@ def parse_tags(tags: object) -> list[str]:
     return [str(tag) for tag in parsed if tag]
 
 
+def tag_key(tag: str) -> str:
+    normalized = unicodedata.normalize("NFKD", tag)
+    ascii_tag = normalized.encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "-", ascii_tag.lower()).strip("-")
+
+
+def sort_tags(tags: list[str]) -> list[str]:
+    return sorted(
+        tags,
+        key=lambda tag: CATEGORY_COLOR_ORDER.index(
+            CATEGORY_COLOR_VARS.get(tag_key(tag), "--category-literatura")
+        ),
+    )
+
+
+def render_tag_link(tag: str) -> str:
+    color_var = CATEGORY_COLOR_VARS.get(tag_key(tag), "--category-literatura")
+    return (
+        f'<a class="bracket-link" style="--category-color:var({color_var})" '
+        f'href="../index.html#{escape(tag, quote=True)}">{escape(tag)}</a>'
+    )
+
+
 def render_tags(tags: object) -> str:
     parsed_tags = parse_tags(tags)
 
     if not parsed_tags:
         return ""
 
-    links = [
-        f'<a class="bracket-link" href="../index.html#{escape(tag, quote=True)}">{escape(tag)}</a>'
-        for tag in parsed_tags
-    ]
+    links = [render_tag_link(tag) for tag in sort_tags(parsed_tags)]
 
     return f'<div class="article-tags" aria-label="Tags">\n{"".join(links)}\n</div>'
 
@@ -258,12 +303,7 @@ def render_related_posts(related_posts: list[PostMetadata]) -> str:
         else:
             title_html = f'<span class="hover-hi">{escape(title)}</span>'
 
-        tag_links = " ".join(
-            f'<a class="bracket-link" href="../index.html#{escape(tag, quote=True)}">'
-            f"{escape(tag)}"
-            f"</a>"
-            for tag in tags
-        )
+        tag_links = " ".join(render_tag_link(tag) for tag in sort_tags(tags))
 
         rows.append(f"※ {title_html}{padding}{tag_links}".rstrip())
 

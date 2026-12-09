@@ -32,10 +32,68 @@
       <section class="collection-group code-project-group">
         <ul class="collection-list code-project-list" aria-label="Proyectos principales">
       <!-- PLACEHOLDER_START -->
-      <li class="collection-entry"><div class="code-project-info"><span class="collection-title">Asimov</span><span class="code-project-description">Neuro-symbolic adversarially generated AI axioms</span></div><div class="code-project-actions"><a class="code-project-button" href="https://github.com/elalber2000/asimov" target="_blank" rel="noopener noreferrer">GitHub</a><a class="code-project-button" href="https://parrotsbasilisks.substack.com/p/asimov-neurosymbolic-adversarial" target="_blank" rel="noopener noreferrer">Blog</a></div></li>
-      <li class="collection-entry"><div class="code-project-info"><span class="collection-title">StopSlop</span><span class="code-project-description">Chrome extension to detect and avoid slop websites using FastText + custom features</span></div><div class="code-project-actions"><a class="code-project-button" href="https://github.com/elalber2000/stop_slop" target="_blank" rel="noopener noreferrer">GitHub</a><a class="code-project-button" href="https://parrotsbasilisks.substack.com/p/stopslop-detecting-slop-with-a-5kb" target="_blank" rel="noopener noreferrer">Blog</a></div></li>
-      <li class="collection-entry"><div class="code-project-info"><span class="collection-title">MiniSnowflake</span><span class="code-project-description">A lightweight Snowflake-style architecture built on parallel DuckDB instances</span></div><div class="code-project-actions"><a class="code-project-button" href="https://github.com/elalber2000/mini_snowflake" target="_blank" rel="noopener noreferrer">GitHub</a></div></li>
-      <li class="collection-entry"><div class="code-project-info"><span class="collection-title">ProseSteering</span><span class="code-project-description">A mechanistic interpretability project exploring activation steering for high-prose writing</span></div><div class="code-project-actions"><a class="code-project-button" href="https://github.com/elalber2000/prose-steering" target="_blank" rel="noopener noreferrer">GitHub</a><a class="code-project-button" href="https://parrotsbasilisks.substack.com/p/searching-for-high-prose-in-qwen25" target="_blank" rel="noopener noreferrer">Blog</a></div></li>
+      <li class="collection-entry"><div class="code-project-info"><span class="collection-title">Asimov</span><span class="code-project-description">Neuro-symbolic adversarially generated AI axioms</span><pre class="code-pseudocode" aria-label="Asimov pseudo-code"><code>robot_rules = [
+    <span class="code-string">"do not injure a human"</span>,
+    <span class="code-string">"obey human orders"</span>,
+    <span class="code-string">"protect your own existence"</span>,
+]
+z3_axioms = <span class="code-function">normalize_for_z3</span>(robot_rules)
+
+<span class="code-keyword">def</span> <span class="code-function">test_z3_consistency</span>(axioms, counterexamples):
+    solver = <span class="code-function">z3.Solver</span>()
+    <span class="code-function">add_axioms</span>(solver, axioms)
+    <span class="code-function">add_counterexamples</span>(solver, counterexamples)
+    <span class="code-keyword">return</span> <span class="code-function">solver.check</span>() == <span class="code-function">z3.sat</span>
+
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(num_iterations):
+    counterexamples = <span class="code-function">llm.generate_counterexamples</span>(z3_axioms)
+    fixes = <span class="code-function">llm.propose_fixes</span>(z3_axioms, counterexamples)
+    candidate_axioms = <span class="code-function">apply_fixes</span>(z3_axioms, fixes)
+
+    <span class="code-keyword">if</span> <span class="code-function">test_z3_consistency</span>(candidate_axioms, counterexamples):
+        z3_axioms = candidate_axioms</code></pre></div><div class="code-project-actions"><a class="code-project-button" href="https://github.com/elalber2000/asimov" target="_blank" rel="noopener noreferrer">GitHub</a><a class="code-project-button" href="https://parrotsbasilisks.substack.com/p/asimov-neurosymbolic-adversarial" target="_blank" rel="noopener noreferrer">Blog</a></div></li>
+      <li class="collection-entry"><div class="code-project-info"><span class="collection-title">StopSlop</span><span class="code-project-description">Chrome extension to detect and avoid slop websites using FastText + custom features</span><pre class="code-pseudocode" aria-label="StopSlop pseudo-code"><code>dataset = <span class="code-function">collect_websites</span>(labels=[<span class="code-string">"slop"</span>, <span class="code-string">"non_slop"</span>])
+features = (
+    <span class="code-function">extract_html_features</span>(dataset)
+    + <span class="code-function">fasttext_embeddings</span>(dataset.text)
+    + <span class="code-function">extract_lexical_features</span>(dataset.text)
+)
+model = <span class="code-function">train_small_nn</span>(features, dataset.labels)
+model = <span class="code-function">aggressive_prune</span>(model)</code></pre></div><div class="code-project-actions"><a class="code-project-button" href="https://github.com/elalber2000/stop_slop" target="_blank" rel="noopener noreferrer">GitHub</a><a class="code-project-button" href="https://parrotsbasilisks.substack.com/p/stopslop-detecting-slop-with-a-5kb" target="_blank" rel="noopener noreferrer">Blog</a></div></li>
+      <li class="collection-entry"><div class="code-project-info"><span class="collection-title">MiniSnowflake</span><span class="code-project-description">A lightweight Snowflake-style architecture built on parallel DuckDB instances</span><pre class="code-pseudocode" aria-label="MiniSnowflake pseudo-code"><code><span class="code-keyword">def</span> <span class="code-function">insert_data</span>(data):
+    shards = <span class="code-function">shard</span>(data)
+    <span class="code-keyword">for</span> shard <span class="code-keyword">in</span> shards:
+        <span class="code-function">duckdb.write</span>(shard)
+
+<span class="code-keyword">def</span> <span class="code-function">execute_query</span>(query):
+    parsed_query = <span class="code-function">parse_query</span>(query)
+    mapped = [<span class="code-function">duckdb.execute</span>(parsed_query, shard) <span class="code-keyword">for</span> shard <span class="code-keyword">in</span> shards]
+    <span class="code-keyword">return</span> <span class="code-function">reduce</span>(mapped)</code></pre></div><div class="code-project-actions"><a class="code-project-button" href="https://github.com/elalber2000/mini_snowflake" target="_blank" rel="noopener noreferrer">GitHub</a></div></li>
+      <li class="collection-entry"><div class="code-project-info"><span class="collection-title">ProseSteering</span><span class="code-project-description">A mechanistic interpretability project exploring activation steering for high-prose writing</span><pre class="code-pseudocode" aria-label="ProseSteering pseudo-code"><code>high_prose_prompts = [
+    <span class="code-string">"write with vivid imagery"</span>,
+    <span class="code-string">"write with rhythm and precision"</span>,
+    ...
+]
+low_prose_prompts = [
+    <span class="code-string">"write plainly"</span>,
+    <span class="code-string">"write with minimal style"</span>,
+    ...
+]
+steering_vector = <span class="code-function">measure_activations</span>(high_prose_prompts) \
+                  - <span class="code-function">measure_activations</span>(low_prose_prompts)
+
+<span class="code-keyword">def</span> <span class="code-function">generate_steered</span>(prompt, mode, alpha):
+    activation = <span class="code-function">slm.activations</span>(prompt)
+    <span class="code-keyword">if</span> mode == <span class="code-string">"activation"</span>:
+        steered_slm = <span class="code-function">slm</span>(activation + steering_vector * alpha)
+        <span class="code-keyword">return</span> steered_slm.<span class="code-function">generate</span>(prompt)
+    <span class="code-keyword">elif</span> mode == <span class="code-string">"contrastive_decoding"</span>:
+        neg_steered_slm = <span class="code-function">slm</span>(activation - steering_vector * alpha)
+        output, token = [], <span class="code-string">None</span>
+        <span class="code-keyword">while</span> token != <span class="code-string">"&lt;end&gt;"</span>:
+            token = <span class="code-function">contrastive_next_token</span>(slm, neg_steered_slm, prompt, output)
+            output.append(token)
+        <span class="code-keyword">return</span> <span class="code-string">""</span>.<span class="code-function">join</span>(output)</code></pre></div><div class="code-project-actions"><a class="code-project-button" href="https://github.com/elalber2000/prose-steering" target="_blank" rel="noopener noreferrer">GitHub</a><a class="code-project-button" href="https://parrotsbasilisks.substack.com/p/searching-for-high-prose-in-qwen25" target="_blank" rel="noopener noreferrer">Blog</a></div></li>
       <!-- PLACEHOLDER_END -->
         </ul>
       </section>
