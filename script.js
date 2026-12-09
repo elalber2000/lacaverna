@@ -37,19 +37,6 @@ const CATEGORY_TREE = [
     ]
   },
   {
-    name: "galería",
-    children: ["photoedit", "zine", "cómic", "rpg"]
-  },
-  "podcast",
-  {
-    name: "vídeo",
-    children: ["falso documental"]
-  },
-  {
-    name: "tecnología",
-    children: ["ia"]
-  },
-  {
     name: "géneros",
     children: [
       "memoria",
@@ -60,8 +47,21 @@ const CATEGORY_TREE = [
       "realismo mágico"
     ]
   },
-  "matemáticas",
   "filosofía",
+  {
+    name: "galería",
+    children: ["photoedit", "zine", "cómic", "rpg"]
+  },
+  {
+    name: "vídeo",
+    children: ["falso documental"]
+  },
+  "podcast",
+  {
+    name: "tecnología",
+    children: ["ia"]
+  },
+  "matemáticas",
   "cocina",
 ];
 
@@ -89,12 +89,24 @@ const CATEGORY_LABELS = Object.fromEntries(
   flattenCategories(CATEGORY_TREE).map(name => [slugify(name), name])
 );
 const CATEGORY_INFO = new Map();
+const CATEGORY_COLOR_VARS = {
+  literatura: "--category-literatura",
+  generos: "--category-generos",
+  filosofia: "--category-filosofia",
+  galeria: "--category-galeria",
+  video: "--category-video",
+  podcast: "--category-podcast",
+  tecnologia: "--category-tecnologia",
+  matematicas: "--category-matematicas",
+  cocina: "--category-cocina",
+};
 
-function indexCategories(nodes, depth = 0) {
+function indexCategories(nodes, depth = 0, root = "") {
   nodes.forEach(node => {
     const item = typeof node === "string" ? { name: node } : node;
-    CATEGORY_INFO.set(slugify(item.name), { depth, order: CATEGORY_INFO.size });
-    if (item.children) indexCategories(item.children, depth + 1);
+    const categoryRoot = root || slugify(item.name);
+    CATEGORY_INFO.set(slugify(item.name), { depth, order: CATEGORY_INFO.size, root: categoryRoot });
+    if (item.children) indexCategories(item.children, depth + 1, categoryRoot);
   });
 }
 
@@ -170,6 +182,12 @@ function bookDimensions(title, preferredHeight, fontSize = TEXT_SIZES.bookMeasur
 
 function categorySymbol(category) {
   return CATEGORY_SYMBOLS[String(category).toLowerCase()] || "·";
+}
+
+function categoryColor(category) {
+  const info = CATEGORY_INFO.get(slugify(category));
+  const colorVar = CATEGORY_COLOR_VARS[info?.root] || "--category-literatura";
+  return `var(${colorVar})`;
 }
 
 function primaryCategory(tags) {
@@ -350,7 +368,7 @@ function articleCard(post) {
   const tagLinks = tag ? (() => {
     const slug = slugify(tag);
     const categoryLabel = String(tag).toLocaleLowerCase("es");
-    return `<a class="book-symbol symbol-pip-center" data-category="${escapeHtml(categoryLabel)}" aria-label="Categoría principal: ${escapeHtml(categoryLabel)}" title="${escapeHtml(categoryLabel)}" href="${homeArchiveHref(slug)}">${categorySymbol(tag)}</a>`;
+    return `<a class="book-symbol symbol-pip-center" style="--category-color:${categoryColor(tag)}" data-category="${escapeHtml(categoryLabel)}" aria-label="Categoría principal: ${escapeHtml(categoryLabel)}" title="${escapeHtml(categoryLabel)}" href="${homeArchiveHref(slug)}">${categorySymbol(tag)}</a>`;
   })() : "";
 
   const { width, height, symbolZone } = bookDimensions(title, 190 + ((post.__index * 37) % 90));
@@ -403,7 +421,7 @@ function renderCategoryTree(posts) {
           ? `<button class="tree-toggle" type="button" aria-expanded="false" aria-controls="${childId}" data-target="${childId}"></button>`
           : `<span class="tree-spacer"></span>`
         }
-            <a class="tree-link bracket-link" href="${homeArchiveHref(slug)}">
+            <a class="tree-link bracket-link" style="--category-color:${categoryColor(item.name)}" href="${homeArchiveHref(slug)}">
               <span class="tree-symbol" aria-hidden="true">${categorySymbol(item.name)}</span>
               <span class="tree-label">${escapeHtml(item.name)}</span>
               <span class="tree-count">(${count})</span>
@@ -1118,7 +1136,7 @@ async function initArchive() {
         <h2>${escapeHtml(post.title || "Sin título")}</h2>
         ${imagePath ? `<img class="book-detail-image" src="${escapeHtml(imagePath)}" alt="" aria-hidden="true">` : ""}
         <p class="book-detail-description">${escapeHtml(post.description || "Sin descripción.")}</p>
-        ${tags.length ? `<div class="book-detail-tags" aria-label="Categorías">${tags.map(tag => `<a class="book-detail-tag bracket-link" href="${escapeHtml(homeArchiveHref(slugify(tag)))}">${escapeHtml(tag)}</a>`).join("")}</div>` : ""}
+        ${tags.length ? `<div class="book-detail-tags" aria-label="Categorías">${tags.map(tag => `<a class="book-detail-tag bracket-link" style="--category-color:${categoryColor(tag)}" href="${escapeHtml(homeArchiveHref(slugify(tag)))}">${escapeHtml(tag)}</a>`).join("")}</div>` : ""}
         <a class="book-detail-read bracket-link" href="${escapeHtml(linkPath || "#")}">Leer</a>
       `;
       detail.hidden = false;
@@ -1308,7 +1326,7 @@ function renderArchiveTable(posts) {
       <tr data-id="${escapeHtml(post.id)}">
         <th scope="row" data-label="Título"><a class="archive-table-title" href="${escapeHtml(href || "#")}"${linkAttributes}>${escapeHtml(post.title || "Sin título")}</a></th>
         <td class="archive-table-date" data-label="Fecha">${escapeHtml(formatArchiveTableDate(post.date))}</td>
-        <td class="archive-table-tags" data-label="Categorías">${tags.length ? tags.map(tag => `<a class="bracket-link" href="${escapeHtml(homeArchiveHref(slugify(tag)))}">${escapeHtml(tag)}</a>`).join(" ") : "—"}</td>
+        <td class="archive-table-tags" data-label="Categorías">${tags.length ? tags.map(tag => `<a class="bracket-link" style="--category-color:${categoryColor(tag)}" href="${escapeHtml(homeArchiveHref(slugify(tag)))}">${escapeHtml(tag)}</a>`).join(" ") : "—"}</td>
         <td class="archive-table-description" data-label="Descripción">${escapeHtml(post.description || "—")}</td>
       </tr>`;
   }).join("");

@@ -6,11 +6,28 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "FreeMono Local";
+  src: url("/fonts/free-mono.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --black: #171717;
   --white: #ffffff;
   --white-glow: color-mix(in srgb, var(--white) 30%, transparent);
-  --highlight: #339f95 /*#C99434  #576eff*/;
+  --category-literatura: #d9814e;
+  --category-generos: #c78c5e;
+  --category-filosofia: #b6976e;
+  --category-galeria: #aba869;
+  --category-video: #8cb782;
+  --category-podcast: #6dbd95;
+  --category-tecnologia: #79b993;
+  --category-matematicas: #5fcebc;
+  --category-cocina: #82b8b3;
+  --highlight: var(--white);
   --grey: #777777;
 
   --x: clamp(0.92rem, 1.8vw, 1.05rem);
@@ -25,6 +42,7 @@
   --text-display: clamp(2rem, 5vw, 4rem);
 
   --mono: "Spectral Mono Local", monospace;
+  --braille-mono: "FreeMono Local", monospace;
 
   /* Shared design tokens. Page skins only override these values. */
   --font-body: var(--mono);
@@ -120,7 +138,7 @@ ul li::before {
 .bracket-link,
 .bracket-link:visited {
   display: inline;
-  color: var(--highlight);
+  color: var(--category-tecnologia);
   background: transparent;
   text-decoration: none;
 }
@@ -144,8 +162,109 @@ ul li::before {
 .bracket-link:focus-visible,
 .bracket-link:active {
   color: var(--black);
-  background: var(--highlight);
+  background: var(--white);
   outline: none;
+}
+
+/* Category references inherit the same family color everywhere. */
+a[href$="#literatura"],
+a[href$="#articulo"],
+a[href$="#opinion"],
+a[href$="#divulgacion"],
+a[href$="#analisis"],
+a[href$="#narrativa"],
+a[href$="#microrrelato"],
+a[href$="#teatro"],
+a[href$="#sketch"],
+a[href$="#traduccion"],
+a[href$="#poesia"],
+a[href$="#substack"],
+a[href$="#experimental"] {
+  --category-color: var(--category-literatura);
+}
+
+a[href$="#generos"],
+a[href$="#memoria"],
+a[href$="#distopia"],
+a[href$="#comedia"],
+a[href$="#fantasia"],
+a[href$="#ciencia-ficcion"],
+a[href$="#realismo-magico"] {
+  --category-color: var(--category-generos);
+}
+
+a[href$="#filosofia"] {
+  --category-color: var(--category-filosofia);
+}
+
+a[href$="#galeria"],
+a[href$="#photoedit"],
+a[href$="#zine"],
+a[href$="#comic"],
+a[href$="#rpg"] {
+  --category-color: var(--category-galeria);
+}
+
+a[href$="#video"],
+a[href$="#falso-documental"] {
+  --category-color: var(--category-video);
+}
+
+a[href$="#podcast"] {
+  --category-color: var(--category-podcast);
+}
+
+a[href$="#tecnologia"],
+a[href$="#ia"] {
+  --category-color: var(--category-tecnologia);
+}
+
+a[href$="#matematicas"] {
+  --category-color: var(--category-matematicas);
+}
+
+a[href$="#cocina"] {
+  --category-color: var(--category-cocina);
+}
+
+a[href*="#"]:where(
+  [href$="#literatura"], [href$="#generos"], [href$="#filosofia"],
+  [href$="#articulo"], [href$="#opinion"], [href$="#divulgacion"], [href$="#analisis"],
+  [href$="#narrativa"], [href$="#microrrelato"], [href$="#teatro"], [href$="#sketch"],
+  [href$="#traduccion"], [href$="#poesia"], [href$="#substack"], [href$="#experimental"],
+  [href$="#memoria"], [href$="#distopia"], [href$="#comedia"], [href$="#fantasia"],
+  [href$="#ciencia-ficcion"], [href$="#realismo-magico"],
+  [href$="#galeria"], [href$="#video"], [href$="#podcast"],
+  [href$="#photoedit"], [href$="#zine"], [href$="#comic"], [href$="#rpg"], [href$="#falso-documental"],
+  [href$="#tecnologia"], [href$="#matematicas"], [href$="#cocina"]
+) {
+  color: var(--category-color);
+}
+
+a[href*="#"]:where(
+  [href$="#literatura"], [href$="#generos"], [href$="#filosofia"],
+  [href$="#articulo"], [href$="#opinion"], [href$="#divulgacion"], [href$="#analisis"],
+  [href$="#narrativa"], [href$="#microrrelato"], [href$="#teatro"], [href$="#sketch"],
+  [href$="#traduccion"], [href$="#poesia"], [href$="#substack"], [href$="#experimental"],
+  [href$="#memoria"], [href$="#distopia"], [href$="#comedia"], [href$="#fantasia"],
+  [href$="#ciencia-ficcion"], [href$="#realismo-magico"],
+  [href$="#galeria"], [href$="#video"], [href$="#podcast"],
+  [href$="#photoedit"], [href$="#zine"], [href$="#comic"], [href$="#rpg"], [href$="#falso-documental"],
+  [href$="#tecnologia"], [href$="#matematicas"], [href$="#cocina"]
+):hover,
+a[href*="#"]:where(
+  [href$="#literatura"], [href$="#generos"], [href$="#filosofia"],
+  [href$="#articulo"], [href$="#opinion"], [href$="#divulgacion"], [href$="#analisis"],
+  [href$="#narrativa"], [href$="#microrrelato"], [href$="#teatro"], [href$="#sketch"],
+  [href$="#traduccion"], [href$="#poesia"], [href$="#substack"], [href$="#experimental"],
+  [href$="#memoria"], [href$="#distopia"], [href$="#comedia"], [href$="#fantasia"],
+  [href$="#ciencia-ficcion"], [href$="#realismo-magico"],
+  [href$="#galeria"], [href$="#video"], [href$="#podcast"],
+  [href$="#photoedit"], [href$="#zine"], [href$="#comic"], [href$="#rpg"], [href$="#falso-documental"],
+  [href$="#tecnologia"], [href$="#matematicas"], [href$="#cocina"]
+):focus-visible {
+  color: var(--white);
+  background: var(--category-color);
 }
 
 .brand.bracket-link::before,
@@ -269,8 +388,8 @@ ul li::before {
 
 .ascii-title pre {
   margin: 0;
-  white-space: pre;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow: hidden;
   font-family: var(--mono);
 }
 
@@ -300,8 +419,8 @@ ul li::before {
   box-sizing: border-box;
   margin: 0 auto 1.25rem;
   padding: 0 1rem .8rem;
-  border-bottom: 1px solid var(--highlight);
-  background: radial-gradient(ellipse at 50% 100%, var(--highlight), transparent 56%);
+  border-bottom: 1px solid var(--category-podcast);
+  background: radial-gradient(ellipse at 50% 100%, var(--category-podcast), transparent 56%);
 }
 
 .showcase-page .section-object svg,
@@ -309,14 +428,14 @@ ul li::before {
   width: auto;
   max-width: min(160px, 50vw);
   height: 148px;
-  filter: drop-shadow(0 0 18px var(--highlight));
+  filter: drop-shadow(0 0 18px var(--category-podcast));
 }
 
 .showcase-page .section-head.clean-head {
   max-width: 950px;
   margin: 0 auto 1.4rem;
   padding: 0 0 .85rem;
-  border-bottom: 1px solid var(--highlight);
+  border-bottom: 1px solid var(--category-podcast);
 }
 
 .showcase-page .section-head.clean-head h1 {
@@ -350,7 +469,7 @@ ul li::before {
 
 .showcase-page .mini-cols h3 {
   padding-bottom: .45rem;
-  border-bottom: 1px solid var(--highlight);
+  border-bottom: 1px solid var(--category-podcast);
   color: var(--grey);
   font: var(--text-small) var(--mono);
   text-transform: uppercase;
@@ -381,7 +500,7 @@ ul li::before {
 }
 
 .showcase-page .influence-rating {
-  color: var(--highlight);
+  color: var(--category-galeria);
   font: var(--text-small) var(--mono);
 }
 
@@ -455,7 +574,7 @@ ul li::before {
 
 .collection-kicker {
   margin: 0 0 .8rem;
-  color: var(--highlight);
+  color: var(--category-podcast);
   font: var(--text-small) var(--mono);
 }
 
@@ -481,7 +600,7 @@ ul li::before {
   padding: 0;
   border: 0;
   border-left: 1px solid var(--white);
-  background: radial-gradient(ellipse at 55% 50%, var(--highlight), transparent 68%);
+  background: radial-gradient(ellipse at 55% 50%, var(--category-podcast), transparent 68%);
 }
 
 .collection-page .section-object svg,
@@ -576,10 +695,10 @@ ul li::before {
   font: var(--text-small) var(--mono);
 }
 
-.collection-link:hover .collection-title { color: var(--black); }
+.collection-link:hover .collection-title { color: var(--white); }
 
 .collection-rating {
-  color: var(--highlight);
+  color: var(--category-galeria);
   font: var(--text-small) var(--mono);
   white-space: nowrap;
 }
@@ -721,7 +840,7 @@ ul li::before {
 }
 
 .article-line:hover {
-  color: var(--black);
+  color: var(--white);
 }
 
 /* Archive layout */
@@ -902,7 +1021,7 @@ ul li::before {
 }
 
 .archive-content h3:hover {
-  color: var(--highlight);
+  color: var(--white);
 }
 
 .archive-content p {
@@ -973,7 +1092,7 @@ ul li::before {
 }
 
 .influence-line:hover {
-  color: var(--highlight);
+  color: var(--white);
 }
 
 .influence-main {
@@ -994,7 +1113,7 @@ ul li::before {
 }
 
 .rating {
-  color: var(--highlight);
+  color: var(--category-galeria);
   white-space: nowrap;
 }
 
@@ -1019,14 +1138,14 @@ ul li::before {
 
 .influence-rating {
   flex-shrink: 0;
-  color: var(--highlight);
+  color: var(--category-galeria);
   white-space: nowrap;
 }
 
 .influence-item:hover .influence-title,
 .influence-item:hover .influence-by,
 .influence-item:hover .influence-rating {
-  color: var(--highlight);
+  color: var(--white);
 }
 
 .quotes-stack {
@@ -1083,7 +1202,7 @@ ul li::before {
 .about-motto {
   display: block;
   margin: 0 0 2.2rem;
-  color: var(--highlight);
+  color: var(--grey);
   font: var(--text-small) var(--mono);
   text-transform: uppercase;
 }
@@ -1095,15 +1214,27 @@ ul li::before {
 }
 
 .section-about .about-hero {
+  margin-right: auto;
+  margin-left: auto;
   padding-bottom: 0;
+  text-align: center;
 }
 
 .section-about .identity-line {
+  justify-content: center;
   margin-bottom: 0;
 }
 
 .section-about .about-summary {
+  margin-right: auto;
+  margin-left: auto;
   padding-top: 2.2rem;
+}
+
+.section-about .about-summary .about-copy {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
 }
 
 .about-section-heading {
@@ -1137,7 +1268,7 @@ ul li::before {
   gap: 0.55rem;
   max-width: 860px;
   margin-top: 2rem;
-  border-left: 1px solid var(--highlight);
+  border-left: 1px solid var(--grey);
   padding-left: 1rem;
 }
 
@@ -1147,7 +1278,7 @@ ul li::before {
 }
 
 .about-notes span {
-  color: var(--highlight);
+  color: var(--grey);
 }
 
 .timeline {
@@ -1176,10 +1307,10 @@ ul li::before {
   left: -1.95rem;
   width: .65rem;
   height: .65rem;
-  border: 2px solid var(--highlight);
+  border: 2px solid var(--grey);
   border-radius: 50%;
   background: var(--black);
-  box-shadow: 0 0 0 4px var(--highlight);
+  box-shadow: 0 0 0 4px var(--grey);
 }
 
 .timeline-item:not(:last-child)::after {
@@ -1189,13 +1320,13 @@ ul li::before {
   bottom: -.35rem;
   left: -1.58rem;
   width: 1px;
-  background: linear-gradient(var(--highlight), var(--highlight));
+  background: var(--grey);
 }
 
 .timeline-item time {
   padding-top: .05rem;
   font-size: var(--text-small);
-  color: var(--highlight);
+  color: var(--grey);
 }
 
 .timeline-item div {
@@ -1236,7 +1367,7 @@ ul li::before {
 
 .linktree-subtitle {
   margin: -1.25rem 0 1.8rem;
-  color: var(--highlight);
+  color: var(--category-podcast);
   font: var(--text-small) var(--mono);
 }
 
@@ -1591,7 +1722,7 @@ html[data-theme="light"] {
 
 .home-kicker {
   margin-bottom: 1.1rem;
-  color: var(--highlight);
+  color: var(--category-podcast);
   font-size: var(--text-small);
   text-transform: uppercase;
 }
@@ -1617,8 +1748,8 @@ html[data-theme="light"] {
 .home-page .ascii-title pre.home-title-name {
   width: max-content;
   max-width: 100%;
-  overflow-x: auto;
-  font-family: var(--mono);
+  overflow: hidden;
+  font-family: var(--braille-mono);
   font-size: var(--text-heading);
   font-weight: 500;
   line-height: 1.35;
@@ -1632,12 +1763,13 @@ html[data-theme="light"] {
 }
 
 .home-page .intro a {
-  color: var(--highlight);
+  color: var(--category-color, var(--category-literatura));
   text-decoration: none;
 }
 
 .home-page .intro a:hover {
-  color: var(--black);
+  color: var(--white);
+  background: var(--category-color, var(--category-literatura));
 }
 
 .featured-shelves {
@@ -1661,7 +1793,7 @@ html[data-theme="light"] {
 }
 
 .home-page .library-shelf .panel-head h2 {
-  color: var(--highlight);
+  color: var(--category-podcast);
   font: var(--text-body) var(--font-display);
 }
 
@@ -1787,7 +1919,7 @@ html[data-theme="light"] {
 
 .home-page .bracket-link,
 .library-page .bracket-link {
-  color: var(--highlight);
+  color: var(--category-tecnologia);
 }
 
 .home-page .bracket-link::before,
@@ -1802,12 +1934,34 @@ html[data-theme="light"] {
 .library-page .bracket-link:hover,
 .library-page .bracket-link:focus-visible {
   color: var(--black);
-  background: var(--highlight);
+  background: var(--white);
 }
 
 .home-page .site-header .nav,
 .library-page .site-header .nav {
+  width: min(1440px, 100%);
   min-height: 0;
+}
+
+.home-page .site-header .bracket-link,
+.library-page .site-header .bracket-link {
+  color: var(--white);
+}
+
+.home-page .site-header .bracket-link:hover,
+.home-page .site-header .bracket-link:focus-visible,
+.library-page .site-header .bracket-link:hover,
+.library-page .site-header .bracket-link:focus-visible {
+  color: var(--black);
+  background: var(--white);
+}
+
+.home-page .site-header .brand.bracket-link:hover,
+.home-page .site-header .brand.bracket-link:focus-visible,
+.library-page .site-header .brand.bracket-link:hover,
+.library-page .site-header .brand.bracket-link:focus-visible {
+  color: inherit;
+  background: transparent;
 }
 
 .library-page .site-header {
@@ -1818,6 +1972,39 @@ html[data-theme="light"] {
 .section-about .site-header,
 .section-about .footer {
   border-color: transparent;
+}
+
+.section-about .section-object {
+  border-bottom-color: var(--grey);
+  background: radial-gradient(ellipse at 50% 100%, var(--grey), transparent 56%);
+}
+
+.section-about .section-object svg,
+.section-about .section-object img {
+  filter: drop-shadow(0 0 18px var(--grey));
+}
+
+.section-about .bracket-link,
+.section-about .bracket-link:visited {
+  color: var(--white);
+}
+
+.section-about .bracket-link:hover,
+.section-about .bracket-link:focus-visible,
+.section-about .bracket-link:active {
+  color: var(--white);
+  background: var(--grey);
+}
+
+.section-about .identity-line .bracket-link {
+  color: var(--category-color, var(--category-literatura));
+}
+
+.section-about .identity-line .bracket-link:hover,
+.section-about .identity-line .bracket-link:focus-visible,
+.section-about .identity-line .bracket-link:active {
+  color: var(--white);
+  background: var(--category-color, var(--category-literatura));
 }
 
 .library-page .page {
@@ -1955,8 +2142,8 @@ html[data-theme="light"] {
 
 .library-page .tree-link:hover,
 .library-page .tree-link.active {
-  color: var(--black);
-  background: var(--highlight);
+  color: var(--white);
+  background: var(--category-color, var(--category-literatura));
 }
 
 .library-page .tree-link:hover > .tree-prefix,
@@ -1969,7 +2156,7 @@ html[data-theme="light"] {
 .library-page .tree-link.active > .tree-symbol,
 .library-page .tree-link.active > .tree-label,
 .library-page .tree-link.active > .tree-count {
-  color: var(--black);
+  color: var(--white);
   background: transparent;
 }
 
@@ -1980,7 +2167,7 @@ html[data-theme="light"] {
 .library-page .tree-symbol {
   display: inline-block;
   width: 1.2rem;
-  color: var(--highlight);
+  color: var(--category-color, var(--category-literatura));
   text-align: center;
 }
 
@@ -1988,6 +2175,14 @@ html[data-theme="light"] {
   display: flex;
   width: 100%;
   margin-bottom: .65rem;
+  color: var(--white);
+}
+
+.library-page .category-all:hover,
+.library-page .category-all:focus-visible,
+.library-page .category-all.active {
+  color: var(--white);
+  background: transparent;
 }
 
 .quick-filters {
@@ -2002,7 +2197,7 @@ html[data-theme="light"] {
   display: flex;
   align-items: baseline;
   min-height: 1.55rem;
-  color: var(--grey);
+  color: var(--white);
 }
 
 .quick-filters .feature-filter > span:last-child,
@@ -2013,6 +2208,18 @@ html[data-theme="light"] {
 .quick-filters .feature-filter:hover,
 .quick-filters .feature-filter.active {
   color: var(--black);
+}
+
+.library-page .quick-filters .feature-filter,
+.library-page .quick-filters .feature-filter .tree-symbol,
+.library-page .quick-filters .feature-filter:hover,
+.library-page .quick-filters .feature-filter:hover > .tree-symbol,
+.library-page .quick-filters .feature-filter:focus-visible,
+.library-page .quick-filters .feature-filter:focus-visible > .tree-symbol,
+.library-page .quick-filters .feature-filter.active,
+.library-page .quick-filters .feature-filter.active > .tree-symbol {
+  color: var(--white);
+  background: transparent;
 }
 
 .library-page .archive-main {
@@ -2127,7 +2334,7 @@ html[data-theme="light"] {
 }
 
 .home-page .book-symbol {
-  color: var(--highlight);
+  color: var(--category-color, var(--category-literatura));
   -webkit-text-stroke: .35px var(--black);
   paint-order: stroke fill;
   text-shadow:
@@ -2235,10 +2442,10 @@ html[data-theme="light"] {
   z-index: 200;
   width: max-content;
   padding: .4rem .6rem;
-  border: 1px solid var(--highlight);
+  border: 1px solid var(--white);
   background: var(--black);
   box-shadow: none;
-  color: var(--highlight);
+  color: var(--white);
   font: var(--text-small) var(--mono);
   opacity: 0;
   visibility: hidden;
@@ -2290,7 +2497,7 @@ body > .hover-label {
 
 .book-detail-kicker {
   margin: 0 2rem .55rem 0;
-  color: var(--highlight);
+  color: var(--category-literatura);
   font: var(--text-small) var(--mono);
 }
 
@@ -2326,7 +2533,7 @@ body > .hover-label {
 }
 
 .book-detail-tag {
-  color: var(--highlight);
+  color: var(--category-color, var(--category-literatura));
   font: var(--text-small) var(--font-display);
 }
 
@@ -2336,7 +2543,7 @@ body > .hover-label {
   margin: 0;
   padding: .06em .2em;
   border: 0;
-  background: var(--highlight);
+  background: var(--white);
   color: var(--black);
   font: var(--text-body) var(--font-display);
   text-decoration: none;
@@ -2413,7 +2620,7 @@ body > .hover-label {
   align-self: center;
   justify-self: center;
   place-items: center;
-  color: var(--highlight);
+  color: var(--category-color, var(--category-literatura));
   font: var(--text-lead) var(--mono);
   text-align: center;
   text-decoration: none;
@@ -2431,7 +2638,8 @@ body > .hover-label {
 .book-symbol:hover,
 .book-symbol:focus-visible {
   z-index: 50;
-  color: var(--highlight);
+  color: var(--white);
+  background: var(--category-color, var(--category-literatura));
   outline: none;
   transform: scale(1.25);
 }
@@ -2444,10 +2652,10 @@ body > .hover-label {
   width: max-content;
   max-width: min(260px, calc(100vw - 1.5rem));
   padding: .4rem .6rem;
-  border: 1px solid var(--highlight);
+  border: 1px solid var(--white);
   background: var(--black);
   box-shadow: none;
-  color: var(--highlight);
+  color: var(--white);
   content: attr(data-category);
   font: var(--text-small) var(--mono);
   opacity: 0;
@@ -2491,7 +2699,7 @@ body > .hover-label {
 .archive-plank {
   height: 16px;
   margin: 0 9px;
-  border-top: 1px solid var(--highlight);
+  border-top: 1px solid var(--category-galeria);
   border-bottom: 1px solid var(--black);
   background: linear-gradient(var(--black), var(--black));
   box-shadow: 0 11px 22px var(--black);
@@ -2551,7 +2759,7 @@ body > .hover-label {
 .archive-books .shelf-object:focus-visible,
 .home-page .list-stack .shelf-object:has(.object-art img:hover),
 .home-page .list-stack .shelf-object:focus-visible {
-  color: var(--highlight);
+  color: var(--white);
   outline: none;
   transform: translateY(-5px);
 }
@@ -2574,7 +2782,7 @@ body > .hover-label {
 }
 
 .object-art svg * {
-  stroke: var(--highlight);
+  stroke: var(--category-galeria);
 }
 
 .home-page .archive-books .shelf-object .object-art svg * {
@@ -2719,7 +2927,7 @@ body > .hover-label {
 
 .die:hover,
 .die:focus-visible {
-  color: var(--highlight);
+  color: var(--white);
   outline: none;
 }
 
@@ -2777,7 +2985,7 @@ body > .hover-label {
 .library-page .timeline-item time,
 .library-page .rating,
 .library-page .influence-rating {
-  color: var(--highlight);
+  color: var(--category-galeria);
 }
 
 .library-page .influence-title,
@@ -2790,7 +2998,7 @@ body > .hover-label {
 .library-page .influence-item:hover .influence-title,
 .library-page .influence-item:hover .influence-by,
 .library-page .influence-item:hover .influence-rating {
-  color: var(--black);
+  color: var(--white);
 }
 
 @media (max-width: 860px) {
@@ -3035,8 +3243,8 @@ body > .hover-label {
 }
 
 .archive-table-title:hover {
-  color: var(--black);
-  background: var(--highlight);
+  color: var(--white);
+  background: var(--white);
 }
 
 .archive-table-tags {
@@ -3046,7 +3254,20 @@ body > .hover-label {
 .archive-table-tags a {
   display: inline-block;
   margin-right: .35rem;
-  color: var(--highlight);
+  color: var(--category-color, var(--category-literatura));
+}
+
+.library-page .book-detail-tag,
+.library-page .archive-table-tags a {
+  color: var(--category-color, var(--category-literatura));
+}
+
+.library-page .book-detail-tag:hover,
+.library-page .book-detail-tag:focus-visible,
+.library-page .archive-table-tags a:hover,
+.library-page .archive-table-tags a:focus-visible {
+  color: var(--white);
+  background: var(--category-color, var(--category-literatura));
 }
 
 .archive-table-description {
@@ -3361,7 +3582,7 @@ body > .hover-label {
 .section-music .collection-link,
 .section-codigo .collection-link {
   padding: .75rem 0;
-  color: var(--highlight);
+  color: var(--white);
   font-family: var(--mono);
 }
 
@@ -3384,8 +3605,8 @@ body > .hover-label {
 .section-books .collection-link:focus-visible,
 .section-music .collection-link:focus-visible,
 .section-codigo .collection-link:focus-visible {
-  color: var(--black);
-  background: var(--highlight);
+  color: var(--white);
+  background: transparent;
   outline: none;
 }
 
@@ -3397,7 +3618,7 @@ body > .hover-label {
 .section-books .collection-link:focus-visible .collection-title,
 .section-music .collection-link:focus-visible .collection-title,
 .section-codigo .collection-link:focus-visible .collection-title {
-  color: var(--black);
+  color: var(--white);
 }
 
 .section-movies .collection-title,
@@ -3419,7 +3640,7 @@ body > .hover-label {
 .section-books .collection-rating,
 .section-music .collection-rating,
 .section-codigo .collection-rating {
-  color: var(--highlight);
+  color: var(--category-galeria);
   font: var(--text-small) var(--mono);
 }
 
@@ -3495,7 +3716,7 @@ body > .hover-label {
 }
 
 .section-books .book-spread-art .book-spread-cover {
-  fill: var(--highlight);
+  fill: var(--category-galeria);
   stroke: var(--black);
   stroke-width: 4;
 }
@@ -3701,7 +3922,7 @@ body > .hover-label {
   left: 50%;
   width: 4.7rem;
   height: 1.15rem;
-  background: var(--highlight);
+  background: var(--category-galeria);
   box-shadow: 0 1px 2px var(--black);
   opacity: .8;
   transform: translateX(-50%) rotate(-2deg);
