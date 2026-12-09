@@ -763,7 +763,7 @@ a[href*="#"]:where(
 
 .code-project-description {
   display: block;
-  color: var(--white);
+  color: var(--grey);
   font: var(--text-body) var(--font-display);
 }
 
@@ -3644,6 +3644,11 @@ body > .hover-label {
   font: var(--text-small) var(--mono);
 }
 
+.section-movies .collection-rating {
+  color: var(--white);
+  font-size: var(--text-body);
+}
+
 .section-codigo .code-project-list {
   width: 100%;
 }
@@ -3910,7 +3915,7 @@ body > .hover-label {
 .section-quotes .quote-line cite {
   display: block;
   margin-top: 1rem;
-  color: var(--black);
+  color: var(--grey);
   font: var(--text-small) var(--font-display);
   text-align: right;
 }

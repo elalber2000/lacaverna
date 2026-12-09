@@ -100,6 +100,7 @@ FAVOURITE_MUSIC = [
 FAVOURITE_QUOTES = [
     "«Sigue tu visión. Forma células Rebeldes clandestinas en todas partes. A la vez, no tengas miedo a la soledad». (W. Herzog)",
     "«De los 20 a los 30, estrella de rock;\nDe los 30 a los 40, estrella de cine;\nDe los 40 a los 50, director;\ny de los 50 en adelante, escritor». (C. Tangana)",
+    '"Dentro de los raperos era el poeta. Dentro de los poetas el de la música comercial; dentro de lo comercial, un indie; y para los indies, un vendido". (C. Tangana)',
     "«La Escuela de Cine Rebelde no es para pusilánimes. Es para quienes han viajado a pie, quienes han trabajado como gorilas de clubes sexuales o como vigilantes de manicomio, para quienes estén dispuestos a aprender a forzar cerraduras o falsificar permisos de rodaje en países que no favorecen sus proyectos. En resumen: para quienes tienen sentido de la poesía. Para quienes son peregrinos. Para quienes pueden contar una historia a niños de cuatro años y mantener su atención. Para quienes tienen un fuego ardiendo adentro. Para quienes tienen un sueño». (Werner Herzog)",
     "«El arte es o revolución o plagio». (Gauguin)",
     "«[...] El arte debe su evolución continua a la dualidad apolíneo-dionisíaca [...], sus constantes conflictos y actos periódicos de reconciliación». (Nietzsche)",
@@ -290,9 +291,16 @@ def render_collection_items(items, section):
 def render_quotes():
     items = []
 
-    for quote in FAVOURITE_QUOTES:
+    for raw_quote in FAVOURITE_QUOTES:
+        quote, author = raw_quote.rsplit(" (", 1)
+        author = author.rstrip(")")
         quote_html = escape(quote).replace("\n", "<br>")
-        items.append(f'          <p class="quote-line">{quote_html}</p>')
+        items.append(
+            f'          <p class="quote-line">'
+            f'<span class="quote-text">{quote_html}</span>'
+            f'<cite>{escape(author)}</cite>'
+            f'</p>'
+        )
 
     return "\n".join(items)
 

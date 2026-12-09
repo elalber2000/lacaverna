@@ -524,21 +524,22 @@ function initShelfHoverLabels() {
 }
 
 function initQuotesBoard() {
-  const board = document.querySelector(".quotes-board");
+  const board = document.querySelector(".quotes-stack");
   if (!board) return;
 
   const cards = [...board.querySelectorAll(".quote-line")];
   const startingPositions = window.matchMedia("(max-width: 520px)").matches
-    ? [[4, 2], [8, 19], [4, 38], [10, 58], [6, 79]]
-    : [[4, 2], [48, 5], [15, 31], [67, 35], [39, 64]];
+    ? [[4, 2], [8, 19], [4, 38], [10, 58], [6, 79], [42, 70]]
+    : [[4, 2], [48, 5], [15, 31], [67, 35], [39, 64], [72, 78]];
 
   cards.forEach((card, index) => {
+    const position = startingPositions[index % startingPositions.length];
     const length = card.textContent.trim().length;
     const width = Math.min(34, Math.max(15.5, 15.5 + length / 52));
     card.style.setProperty("--quote-width", `${width}rem`);
     card.style.setProperty("--quote-tilt", `${[-1.4, 1.2, -2.1, 1.8, -.8][index % 5]}deg`);
-    card.style.left = `${startingPositions[index][0]}%`;
-    card.style.top = `${startingPositions[index][1]}%`;
+    card.style.left = `${position[0]}%`;
+    card.style.top = `${position[1]}%`;
   });
 
   let drag = null;
