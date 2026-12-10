@@ -2926,19 +2926,6 @@ body > .hover-label {
   transform: translateX(-50%);
 }
 
-.random-label {
-  color: var(--grey);
-  font: var(--text-small) var(--mono);
-  text-transform: uppercase;
-  opacity: 0;
-  transition: opacity .2s;
-}
-
-.random-dock:hover .random-label,
-.random-dock:focus-within .random-label {
-  opacity: 1;
-}
-
 .die-wrap {
   display: grid;
   width: 66px;
