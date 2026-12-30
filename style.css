@@ -1774,22 +1774,13 @@ html[data-theme="light"] {
 
 .home-page .ascii-title span:first-child {
   margin-bottom: 0.15em;
-  color: var(--grey);
+  color: var(--white);
   font-size: var(--text-heading);
 }
 
 .home-page .ascii-title .home-title-name {
   color: var(--white);
-}
-
-.home-page .ascii-title pre.home-title-name {
-  width: max-content;
-  max-width: 100%;
-  overflow: hidden;
-  font-family: var(--braille-mono);
-  font-size: var(--text-heading);
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);
 }
 
 .home-page .intro {
